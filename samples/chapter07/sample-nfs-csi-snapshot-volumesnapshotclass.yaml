@@ -1,0 +1,6 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: sample-nfs-csi-snapshot-volumesnapshotclass
+driver: nfs.csi.k8s.io # 방금 설치한 CSI 드라이버 명칭
+deletionPolicy: Delete

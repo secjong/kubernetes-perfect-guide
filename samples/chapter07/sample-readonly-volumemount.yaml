@@ -4,14 +4,14 @@ metadata:
   name: sample-readonly-volumemount
 spec:
   containers:
-  - image: nginx:1.12
-    name: nginx-container
-    volumeMounts:
-    - mountPath: /srv
-      name: hostpath-sample
-      readOnly: true
+    - image: nginx:1.27
+      name: nginx-container
+      volumeMounts:
+        - name: hostpath-sample
+          mountPath: /srv
+          readOnly: true
   volumes:
-  - name: hostpath-sample
-    hostPath:
-      path: /etc
-      type: DirectoryOrCreate
+    - name: hostpath-sample
+      hostPath:
+        path: /etc
+        type: DirectoryOrCreate

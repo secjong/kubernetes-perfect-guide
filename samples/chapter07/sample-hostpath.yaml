@@ -4,13 +4,13 @@ metadata:
   name: sample-hostpath
 spec:
   containers:
-  - image: nginx:1.12
-    name: nginx-container
-    volumeMounts:
-    - mountPath: /srv
-      name: hostpath-sample
+    - image: nginx:1.27
+      name: nginx-container
+      volumeMounts:
+        - name: hostpath-sample
+          mountPath: /srv
   volumes:
-  - name: hostpath-sample
-    hostPath:
-      path: /etc
-      type: DirectoryOrCreate
+    - name: hostpath-sample
+      hostPath:
+        path: /etc
+        type: DirectoryOrCreate

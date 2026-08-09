@@ -14,14 +14,14 @@ spec:
     spec:
       containers:
         - name: nginx-container
-          image: nginx:1.12
+          image: nginx:1.27
           ports:
             - containerPort: 80
               name: "http"
           volumeMounts:
-          - mountPath: "/usr/share/nginx/html"
-            name: nginx-pvc
-            # readOnly: true
+            - name: nginx-pvc
+              mountPath: "/usr/share/nginx/html"
+              # readOnly: true
       volumes:
         - name: nginx-pvc
           persistentVolumeClaim:

@@ -4,11 +4,11 @@ metadata:
   name: sample-emptydir
 spec:
   containers:
-  - image: nginx:1.12
-    name: nginx-container
-    volumeMounts:
-    - mountPath: /cache
-      name: cache-volume
+    - image: nginx:1.27
+      name: nginx-container
+      volumeMounts:
+        - name: cache-volume
+          mountPath: /cache
   volumes:
-  - name: cache-volume
-    emptyDir: {}
+    - name: cache-volume
+      emptyDir: {}

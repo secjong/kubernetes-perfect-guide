@@ -7,11 +7,11 @@ metadata:
 spec:
   containers:
     - name: nginx-container
-      image: nginx:1.12
+      image: nginx:1.27
       command: ["echo"]
       args: ["$(K8S_NODE)", "${K8S_NODE}"]
       env:
-      - name: K8S_NODE
-        valueFrom:
-          fieldRef:
-            fieldPath: spec.nodeName
+        - name: K8S_NODE
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName

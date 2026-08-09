@@ -7,7 +7,7 @@ spec:
     matchLabels:
       type: gce-pv
     matchExpressions:
-      - {key: environment, operator: In, values: [stg]}
+      - { key: environment, operator: In, values: [stg] }
   resources:
     requests:
       storage: 4Gi

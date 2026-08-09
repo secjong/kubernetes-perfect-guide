@@ -3,7 +3,7 @@ kind: ReplicaSet
 metadata:
   name: sample-rs
 spec:
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: sample-app
@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: nginx-container
-          image: nginx:1.12
+          image: nginx:1.16
           ports:
             - containerPort: 80

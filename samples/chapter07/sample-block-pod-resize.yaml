@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sample-block-pod-resize
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx:1.27
+      volumeDevices:
+        - name: nginx-pvc
+          devicePath: /dev/sample-block
+  volumes:
+    - name: nginx-pvc
+      persistentVolumeClaim:
+        claimName: sample-block-pvc-resize

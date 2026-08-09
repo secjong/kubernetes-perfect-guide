@@ -1,13 +1,13 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: sample-statefulset-rollingupdate
+  name: statefulset-rollingupdate
 spec:
   updateStrategy:
     type: RollingUpdate
     rollingUpdate:
-      partition: 3
-  serviceName: sample-statefulset-rollingupdate
+      partition: 1
+  serviceName: statefulset-rollingupdate
   replicas: 5
   selector:
     matchLabels:
@@ -19,4 +19,4 @@ spec:
     spec:
       containers:
         - name: nginx-container
-          image: nginx:1.12
+          image: nginx:1.16

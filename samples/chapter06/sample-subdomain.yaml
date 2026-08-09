@@ -2,15 +2,15 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: sample-subdomain
+  name: subdomain-pod
   labels:
     app: sample-app
 spec:
   hostname: sample-hostname
   subdomain: sample-subdomain
   containers:
-  - name: nginx-container
-    image: amsy810/tools:v2.0
+    - name: nginx-container
+      image: amsy810/tools:v2.0
 ---
 apiVersion: v1
 kind: Service

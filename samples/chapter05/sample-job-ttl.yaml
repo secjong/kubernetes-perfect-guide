@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: sample-job-ttl
+  name: job-ttl
 spec:
   ttlSecondsAfterFinished: 30
   completions: 1
@@ -10,8 +10,8 @@ spec:
   template:
     spec:
       containers:
-      - name: tools-container
-        image: amsy810/tools:v2.0
-        command: ["sleep"]
-        args: ["60"]
+        - name: sleep-container
+          image: centos:7
+          command: ["sleep"]
+          args: ["60"]
       restartPolicy: Never

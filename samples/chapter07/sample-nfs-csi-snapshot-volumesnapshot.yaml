@@ -1,0 +1,8 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: sample-nfs-csi-snapshot-volumesnapshot
+spec:
+  volumeSnapshotClassName: sample-nfs-csi-snapshot-volumesnapshotclass # 사용할 VSClass 이름
+  source:
+    persistentVolumeClaimName: sample-nfs-csi-snapshot-source-pvc # 원본 PVC 이름

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sample-nfs-csi-snapshot-restore-pvc
+spec:
+  storageClassName: sample-nfs-csi-snapshot-source-storageclass # 원본과 동일한 StorageClass
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 300Mi # 원본보다 크거나 같아야 함
+  dataSource: # 핵심: 스냅샷을 원본으로 지정
+    kind: VolumeSnapshot
+    name: sample-nfs-csi-snapshot-volumesnapshot # 복구할 VS 이름
+    apiGroup: snapshot.storage.k8s.io

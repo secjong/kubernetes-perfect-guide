@@ -5,8 +5,8 @@ metadata:
 spec:
   type: ClusterIP
   externalIPs:
-    - 10.178.0.11
-    - 10.178.0.12
+    - 172.18.0.3
+    - 172.18.0.4
   ports:
     - name: "http-port"
       protocol: "TCP"

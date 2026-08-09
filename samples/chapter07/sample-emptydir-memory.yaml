@@ -4,13 +4,13 @@ metadata:
   name: sample-emptydir-memory
 spec:
   containers:
-  - image: nginx:1.16
-    name: nginx-container
-    volumeMounts:
-    - mountPath: /cache
-      name: cache-volume
+    - image: nginx:1.27
+      name: nginx-container
+      volumeMounts:
+        - name: cache-volume
+          mountPath: /cache
   volumes:
-  - name: cache-volume
-    emptyDir:
-      medium: Memory
-      sizeLimit: 128Mi
+    - name: cache-volume
+      emptyDir:
+        medium: Memory
+        sizeLimit: 128Mi

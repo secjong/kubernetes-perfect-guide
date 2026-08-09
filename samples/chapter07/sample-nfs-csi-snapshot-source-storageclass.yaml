@@ -1,0 +1,10 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: sample-nfs-csi-snapshot-source-storageclass
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 192.168.0.36 # 마스터 노드(NFS 서버) IP
+  share: /srv/nfs/kubedata # NFS 공유 디렉토리 경로
+reclaimPolicy: Delete
+volumeBindingMode: Immediate

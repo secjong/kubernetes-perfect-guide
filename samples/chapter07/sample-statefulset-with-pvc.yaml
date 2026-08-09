@@ -14,18 +14,18 @@ spec:
         app: sample-pvc
     spec:
       containers:
-      - name: sample-pvc
-        image: nginx:1.12
-        volumeMounts:
-        - name: pvc-template-volume
-          mountPath: /tmp
+        - name: sample-pvc
+          image: nginx:1.27
+          volumeMounts:
+            - name: pvc-template-volume
+              mountPath: /tmp
   volumeClaimTemplates:
     - metadata:
         name: pvc-template-volume
       spec:
         accessModes:
-          - ReadWriteOnce
+          - ReadWriteMany
         resources:
           requests:
-            storage: 10G
-        storageClassName: "sample-storageclass"
+            storage: 200Mi
+        storageClassName: sample-nfs-csi-snapshot-source-storageclass
